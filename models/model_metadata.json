@@ -1,0 +1,103 @@
+{
+  "regression": {
+    "model": "MLP",
+    "file": "best_regressor.joblib",
+    "features": [
+      "Make",
+      "Type",
+      "Year",
+      "Origin",
+      "Color",
+      "Options",
+      "Engine_Size",
+      "Fuel_Type",
+      "Gear_Type",
+      "Mileage",
+      "Region"
+    ],
+    "target": "Price",
+    "test_metrics": {
+      "MAE": 13381.041590124967,
+      "RMSE": 28344.089926674817,
+      "MSE": 803387433.7714288,
+      "R2": 0.871668809484955
+    },
+    "best_params": {
+      "alpha": 0.1,
+      "hidden_layer_sizes": [
+        256,
+        128
+      ],
+      "learning_rate_init": 0.001
+    }
+  },
+  "classification": {
+    "target": "Gear_Type",
+    "model": "Random Forest",
+    "file": "best_classifier_gear.joblib",
+    "features": [
+      "Make",
+      "Type",
+      "Year",
+      "Origin",
+      "Color",
+      "Engine_Size",
+      "Fuel_Type",
+      "Mileage",
+      "Region",
+      "Price",
+      "Negotiable",
+      "Options"
+    ],
+    "classes": [
+      "Automatic",
+      "Manual"
+    ],
+    "test_metrics": {
+      "accuracy": 0.9407772979642196,
+      "precision_macro": 0.8747392546770681,
+      "recall_macro": 0.8718626305885406,
+      "F1_macro": 0.873292556621656
+    },
+    "best_params": {
+      "max_depth": null,
+      "max_features": "sqrt",
+      "min_samples_leaf": 1
+    }
+  },
+  "classification_other_target": {
+    "target": "Options",
+    "model": "Random Forest",
+    "file": "best_classifier_options.joblib",
+    "features": [
+      "Make",
+      "Type",
+      "Year",
+      "Origin",
+      "Color",
+      "Engine_Size",
+      "Fuel_Type",
+      "Mileage",
+      "Region",
+      "Price",
+      "Negotiable",
+      "Gear_Type"
+    ],
+    "classes": [
+      "Standard",
+      "Semi Full",
+      "Full"
+    ],
+    "test_metrics": {
+      "accuracy": 0.6028500619578686,
+      "precision_macro": 0.5874626248357708,
+      "recall_macro": 0.5886051797624275,
+      "F1_macro": 0.58791506065467
+    },
+    "best_params": {
+      "max_depth": null,
+      "max_features": 0.3,
+      "min_samples_leaf": 3
+    }
+  }
+}

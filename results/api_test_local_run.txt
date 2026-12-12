@@ -1,0 +1,95 @@
+
+GET /health -> HTTP 200
+response: {
+  "classification_model": "Random Forest",
+  "classification_target": "Gear_Type",
+  "regression_model": "MLP",
+  "status": "ok"
+}
+
+POST /predict/price -> HTTP 200
+request : {"Make": "Toyota", "Type": "Camry", "Year": 2018, "Origin": "Saudi", "Color": "White", "Options": "Semi Full", "Engine_Size": 2.5, "Fuel_Type": "Gas", "Gear_Type": "Automatic", "Mileage": 90000, "Region": "Riyadh"}
+response: {
+  "model": "MLP",
+  "predictions": {
+    "predicted_price_SAR": 69700.0
+  }
+}
+
+POST /predict/price -> HTTP 200
+request : [{"Make": "Toyota", "Type": "Land Cruiser", "Year": 2020, "Origin": "Gulf Arabic", "Color": "Black", "Options": "Full", "Engine_Size": 5.7, "Fuel_Type": "Gas", "Gear_Type": "Automatic", "Mileage": 40000, "Region": "Jeddah"}, {"Make": "Hyundai", "Type": "Accent", "Year": 2014, "Origin": "Saudi", "Col
+response: {
+  "model": "MLP",
+  "predictions": [
+    {
+      "predicted_price_SAR": 305800.0
+    },
+    {
+      "predicted_price_SAR": 17700.0
+    }
+  ]
+}
+
+POST /predict/class -> HTTP 200
+request : {"Make": "Toyota", "Type": "Land Cruiser", "Year": 2020, "Origin": "Gulf Arabic", "Color": "Black", "Options": "Full", "Engine_Size": 5.7, "Fuel_Type": "Gas", "Mileage": 40000, "Region": "Jeddah", "Price": 285000, "Negotiable": false}
+response: {
+  "model": "Random Forest",
+  "predictions": {
+    "predicted_Gear_Type": "Automatic",
+    "probabilities": {
+      "Automatic": 0.977,
+      "Manual": 0.023
+    }
+  },
+  "target": "Gear_Type"
+}
+
+POST /predict/class -> HTTP 200
+request : [{"Make": "Hyundai", "Type": "Accent", "Year": 2014, "Origin": "Saudi", "Color": "Silver", "Options": "Standard", "Engine_Size": 1.6, "Fuel_Type": "Gas", "Mileage": 210000, "Region": "Dammam", "Price": 18000, "Negotiable": false}, {"Make": "Toyota", "Type": "Hilux", "Year": 2012, "Origin": "Saudi", 
+response: {
+  "model": "Random Forest",
+  "predictions": [
+    {
+      "predicted_Gear_Type": "Automatic",
+      "probabilities": {
+        "Automatic": 0.793,
+        "Manual": 0.207
+      }
+    },
+    {
+      "predicted_Gear_Type": "Manual",
+      "probabilities": {
+        "Automatic": 0.19,
+        "Manual": 0.81
+      }
+    }
+  ],
+  "target": "Gear_Type"
+}
+
+POST /predict/price -> HTTP 400
+request : {"Make": "Toyota"}
+response: {
+  "error": "Record 0: missing required field(s) ['Type', 'Year', 'Mileage']"
+}
+
+===== server log =====
+[2026-12-06 05:38:21 +0300] [4856] [INFO] Starting gunicorn 27.0.1
+[2026-12-06 05:38:21 +0300] [4856] [INFO] Listening at: http://0.0.0.0:5000 (4856)
+[2026-12-06 05:38:21 +0300] [4856] [INFO] Using worker: sync
+[2026-12-06 05:38:21 +0300] [4858] [INFO] Booting worker with pid: 4858
+[2026-12-06 05:38:21 +0300] [4859] [INFO] Booting worker with pid: 4859
+[2026-12-06 05:38:21 +0300] [4856] [INFO] Control socket listening at /root/.gunicorn/gunicorn.ctl
+2026-12-06 05:38:23,583 INFO [car-api] Loaded regressor=MLP, classifier=Random Forest (target Gear_Type)
+2026-12-06 05:38:23,619 INFO [car-api] Loaded regressor=MLP, classifier=Random Forest (target Gear_Type)
+127.0.0.1 - - [06/Dec/2026:05:38:27 +0300] "GET /health HTTP/1.1" 200 116 "-" "python-requests/2.34.2"
+2026-12-06 05:38:27,853 INFO [car-api] POST /predict/price n=1 -> [69700.0] (39.6 ms)
+127.0.0.1 - - [06/Dec/2026:05:38:27 +0300] "POST /predict/price HTTP/1.1" 200 62 "-" "python-requests/2.34.2"
+2026-12-06 05:38:27,919 INFO [car-api] POST /predict/price n=2 -> [305800.0, 17700.0] (62.1 ms)
+127.0.0.1 - - [06/Dec/2026:05:38:27 +0300] "POST /predict/price HTTP/1.1" 200 97 "-" "python-requests/2.34.2"
+2026-12-06 05:38:28,059 INFO [car-api] POST /predict/class n=1 -> ['Automatic'] (136.9 ms)
+127.0.0.1 - - [06/Dec/2026:05:38:28 +0300] "POST /predict/class HTTP/1.1" 200 148 "-" "python-requests/2.34.2"
+2026-12-06 05:38:28,193 INFO [car-api] POST /predict/class n=2 -> ['Automatic', 'Manual'] (131.8 ms)
+127.0.0.1 - - [06/Dec/2026:05:38:28 +0300] "POST /predict/class HTTP/1.1" 200 232 "-" "python-requests/2.34.2"
+2026-12-06 05:38:28,196 WARNING [car-api] price request rejected: Record 0: missing required field(s) ['Type', 'Year', 'Mileage']
+127.0.0.1 - - [06/Dec/2026:05:38:28 +0300] "POST /predict/price HTTP/1.1" 400 76 "-" "python-requests/2.34.2"

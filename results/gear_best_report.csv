@@ -1,0 +1,6 @@
+,precision,recall,f1-score,support
+Automatic,0.965,0.966,0.966,1401.0
+Manual,0.784,0.777,0.781,220.0
+accuracy,0.941,0.941,0.941,0.941
+macro avg,0.875,0.872,0.873,1621.0
+weighted avg,0.941,0.941,0.941,1621.0

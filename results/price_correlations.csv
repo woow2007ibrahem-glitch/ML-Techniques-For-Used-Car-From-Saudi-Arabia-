@@ -1,0 +1,4 @@
+,pearson_vs_Price,pearson_vs_logPrice,spearman_vs_Price
+Year,0.321,0.499,0.474
+Engine_Size,0.34,0.375,0.454
+Mileage,-0.282,-0.085,-0.292

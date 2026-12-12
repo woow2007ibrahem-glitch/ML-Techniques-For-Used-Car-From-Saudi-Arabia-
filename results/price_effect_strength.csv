@@ -1,0 +1,12 @@
+,share of log-price variance explained
+Type,0.552
+Make,0.278
+Year,0.249
+Engine_Size,0.14
+Options,0.118
+Origin,0.035
+Gear_Type,0.033
+Region,0.033
+Color,0.032
+log_Mileage,0.007
+Fuel_Type,0.005
