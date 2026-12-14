@@ -4,7 +4,7 @@ Exploration, price regression, classification and a Dockerised Flask API for the
 [Saudi Arabia Used Cars dataset](https://www.kaggle.com/datasets/turkibintalib/saudi-arabia-used-cars-dataset)
 (8,248 adverts from syarah.com).
 
-**Group:** [Name 1], [Name 2], [Name 3], [Name 4] — Lab section [X]
+**Group:** [Ibrahem Arif], [Adel], [Meshari] — Lab section [LB02]
 
 ## Results at a glance
 
